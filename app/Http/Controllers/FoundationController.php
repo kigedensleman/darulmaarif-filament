@@ -56,6 +56,7 @@ class FoundationController extends Controller
             'sambutan' => $sambutan,
             'smartSummary' => $smart->summary(),
             'smartPortalUrl' => $smart->portalUrl(),
+            'smartLoginUrl' => $smart->loginUrl(),
         ]);
     }
 

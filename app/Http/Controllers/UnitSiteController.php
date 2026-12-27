@@ -64,6 +64,13 @@ class UnitSiteController extends Controller
         $page = Page::query()
             ->where('slug', $slug)
             ->where('status', 'published')
+            ->where(function ($q) use ($unit) {
+                $q->where('unit_id', $unit->id);
+
+                if ($unit->scope === 'foundation') {
+                    $q->orWhereNull('unit_id');
+                }
+            })
             ->firstOrFail();
 
         return view('portal.page', ['currentUnit' => $unit, 'page' => $page]);
@@ -91,6 +98,14 @@ class UnitSiteController extends Controller
             ->with('category')
             ->where('slug', $slug)
             ->where('status', 'published')
+            ->where(function ($q) use ($unit) {
+                $q->where('unit_id', $unit->id)
+                    ->orWhere('is_global', true);
+
+                if ($unit->scope === 'foundation') {
+                    $q->orWhereNull('unit_id');
+                }
+            })
             ->firstOrFail();
 
         $post->increment('views');
@@ -114,6 +129,7 @@ class UnitSiteController extends Controller
     public function contactForm(): View
     {
         $unit = app('currentUnit');
+
         return view('portal.contact', ['currentUnit' => $unit]);
     }
 
